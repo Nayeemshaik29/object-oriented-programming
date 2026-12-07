@@ -1,104 +1,97 @@
-# 🚀 Object-Oriented Programming (OOP) – From Beginner to Expert
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
+    <img src=".github/assets/banner-dark.svg" width="100%" alt="OOP in Java: cards for a class, another class and an enum slide in.">
+  </picture>
+</p>
 
-Welcome to the **Object-Oriented Programming (OOP)** repository 🎯  
-This repo is a **complete, structured, and practical guide** to mastering OOP concepts — starting from absolute basics and gradually moving to **advanced + tricky interview-level approaches**.
+Practice code for the basics of object-oriented programming in Java: classes, objects, constructors, fields and methods, modelled on a small e-commerce domain.
 
-Whether you’re a **student, fresher, or job-seeker**, this repository is designed to strengthen your fundamentals and boost your confidence 💪
+![Java](https://img.shields.io/badge/Java-2F2518?logo=openjdk&logoColor=9CDB6B)
+![Topic](https://img.shields.io/badge/topic-OOP_basics-2F2518?labelColor=2F2518&color=6BC5F8)
 
----
+## The model
 
-## 📌 What You’ll Learn
+```mermaid
+classDiagram
+    class Customer {
+        customerId
+        name
+        contactNumber
+        active
+        printCustomerDetails()
+        updateCustomerAddress()
+        deactivateAccount()
+    }
+    class Address {
+        houseNo
+        street
+        city
+        pincode
+    }
+    class Order {
+        orderId
+        totalAmount
+        status
+        paid
+        updateOrderStatus()
+        markAsPaid()
+        printOrderSummary()
+    }
+    class Payment {
+        paymentType
+        paymentStatus
+    }
+    class Product
+    Customer --> Address
+    Payment --> PaymentType
+    Payment --> PaymentStatus
+```
 
-This repository covers **all important OOP concepts**, explained with:
-- ✅ Simple language
-- ✅ Real-world examples
-- ✅ Tricky edge cases
-- ✅ Interview-focused explanations
+`PaymentStatus` has `INITIATED`, `SUCCESS`, `FAILED` and `REFUNDED`. `PaymentType` has `CASH_ON_DELIVERY`, `CREDIT_CARD` and `ONLINE_UP` (the last looks like a typo for `ONLINE_UPI`).
 
----
+## Run the demo
 
-## 🧱 Core OOP Concepts Covered
+```bash
+git clone https://github.com/Nayeemshaik29/object-oriented-programming.git
+cd object-oriented-programming
+javac -d out src/com/java/oop/*.java
+java -cp out com.java.oop.Main
+```
 
-🔹 **Classes & Objects**  
-🔹 **Encapsulation** (Access Modifiers, Data Hiding)  
-🔹 **Inheritance** (Single, Multilevel, Hierarchical, Hybrid)  
-🔹 **Polymorphism**  
-&nbsp;&nbsp;&nbsp;&nbsp;▫️ Compile-time (Method Overloading)  
-&nbsp;&nbsp;&nbsp;&nbsp;▫️ Runtime (Method Overriding)  
-🔹 **Abstraction** (Abstract Classes & Interfaces)  
+`Main` creates a customer with an address, prints the details, changes the address, deactivates the account and prints again:
 
----
+```
+----- CUSTOMER DETAILS -----
+ID: 101
+Name: Nayeem
+Address: 12A, MG Road, Hyderabad - 50033401
+...
+After updates:
+Address: 45B, Brigade Road, Bangalore - 56005641
+```
 
-## ⚙️ Advanced & Tricky Topics
+## Planned topics
 
-🔥 Constructor Chaining  
-🔥 `this` vs `super`  
-🔥 Object Creation Flow  
-🔥 Method Resolution (Overloading vs Overriding)  
-🔥 Upcasting & Downcasting  
-🔥 `instanceof` keyword  
-🔥 Final keyword (class, method, variable)  
-🔥 Static blocks & static members  
-🔥 Deep vs Shallow Copy  
-🔥 Immutable Classes  
+The earlier README listed a longer path. None of it is in the code yet:
 
----
+- Inheritance (single, multilevel, hierarchical), polymorphism through overloading and overriding, abstract classes and interfaces
+- Constructor chaining, `this` and `super`, upcasting and downcasting, `instanceof`, `final`, static members, immutable classes
+- Interview questions and output-based puzzles
 
-## 🧠 Interview-Oriented Highlights
+For inheritance see [Demo](https://github.com/Nayeemshaik29/Demo), and for patterns built on OOP see [Design_Patterns](https://github.com/Nayeemshaik29/Design_Patterns).
 
-💡 Frequently asked **OOP interview questions**  
-💡 Tricky scenarios with explanations  
-💡 Common mistakes developers make  
-💡 Output-based questions  
-💡 Real-world use cases (explained simply)
+## Project structure
 
----
+```
+src/com/java/oop/
+├── Main.java
+├── Customer.java  Address.java  Product.java  Orders.java  Payment.java
+└── PaymentStatus.java  PaymentType.java
+```
 
-## 🛠️ Tech Stack Used
+## Author
 
-- ☕ **Java**
-- 🧩 Object-Oriented Design Principles
-- 🧠 Interview-focused coding approach
-
----
-
-## 🎯 Who Should Use This Repo?
-
-✅ Beginners learning OOP for the first time  
-✅ Freshers preparing for interviews  
-✅ Developers revising OOP concepts  
-✅ Anyone who wants **strong fundamentals**
-
----
-
-## ⭐ How to Use This Repository
-
-1️⃣ Start with **Basics**  
-2️⃣ Practice each concept with code  
-3️⃣ Try **tricky programs** without looking at solutions  
-4️⃣ Revise **interview questions** before interviews  
-
----
-
-## 🤝 Contributions
-
-Contributions are welcome!  
-If you have:
-- Better explanations
-- New tricky questions
-- Optimized solutions  
-
-Feel free to **fork, improve, and raise a PR** 🚀
-
----
-
-## 📬 Feedback & Support
-
-If this repo helped you:
-- ⭐ Star the repository  
-- 📝 Share feedback  
-- 🔁 Recommend it to others  
-
-Happy Coding! 😄💻  
-**Master OOP the right way.**
-
+**Shaik Nayeem Basha**, Associate Software Engineer.
+[GitHub](https://github.com/Nayeemshaik29) · [LinkedIn](https://www.linkedin.com/in/Nayeemshaik29)
